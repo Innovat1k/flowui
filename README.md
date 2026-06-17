@@ -1,36 +1,134 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 💼 FlowUI – Premium Conversion Funnel
 
-## Getting Started
+A 3-step onboarding funnel designed to be ultra-smooth, accessible, and optimized for perceived performance.
 
-First, run the development server:
+⚡ **Live Demo:** 🚧 Coming soon *(Vercel link to be added)*
+
+## 🧭 Table of Contents
+
+* [Description](#description)
+* [Features](#features)
+* [Accessibility](#accessibility)
+* [Technologies](#technologies)
+* [Installation & Usage](#installation--usage)
+* [Project Structure](#project-structure)
+* [Roadmap](#roadmap)
+* [Contributing](#contributing)
+* [License](#license)
+* [Author](#author)
+
+## Description
+
+**FlowUI** is a premium multi-step conversion funnel built to demonstrate advanced frontend engineering practices. Rather than simply collecting user data, it focuses on solving common UX issues found in onboarding and checkout flows, such as data loss, abrupt transitions, and poor accessibility.
+
+This project focuses on:
+
+1. **Atomic and performant state management** using Jotai with local persistence.
+2. **Smooth animation choreography** powered by Framer Motion.
+3. **Production-grade accessibility** including focus management, ARIA support, and keyboard navigation.
+
+### Goals
+
+* Achieve a Lighthouse score of **95+** across all categories.
+* Ensure **zero data loss** on page refresh.
+* Deliver a clean, typed, and tested codebase suitable for startup and scale-up environments.
+
+## Features
+
+### ✅ Core (v1)
+
+* 3-step navigation synchronized with the URL (`/tunnel/1`, `/tunnel/2`, etc.)
+* Smooth animated transitions between steps (slide + fade)
+* Real-time form validation using React Hook Form and Zod
+* Data persistence via `sessionStorage`
+* Automatic focus management and screen-reader announcements
+
+### 🚧 Planned (v2)
+
+* Command Palette (`Cmd + K`) for power-user navigation
+* Stripe Elements integration in test mode
+* End-to-end testing with Playwright
+
+## Accessibility
+
+* **WCAG Level AA** compliance with verified color contrast and touch targets ≥ 44px.
+* **Full keyboard support** including Tab, Shift+Tab, and Enter navigation.
+* **Screen reader support** using `aria-live="polite"` and `aria-current="step"`.
+* **Reduced motion support** through `prefers-reduced-motion`.
+
+## Technologies
+
+| Category           | Choice                                      |
+| ------------------ | ------------------------------------------- |
+| Frontend           | Next.js 14+ (App Router), React, TypeScript |
+| Testing            | Vitest, React Testing Library, jsdom        |
+| Styling            | Tailwind CSS, clsx, tailwind-merge          |
+| State Management   | Jotai (`atomWithStorage`)                   |
+| Forms & Validation | React Hook Form, Zod, @hookform/resolvers   |
+| Animations         | Framer Motion                               |
+| Deployment         | Vercel                                      |
+
+## Installation & Usage
 
 ```bash
+# Clone the repository
+git clone https://github.com/Innovat1k/flowui.git
+
+# Navigate into the project
+cd flowui
+
+# Install dependencies
+npm install
+
+# Start development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+# Run tests
+npm run test
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Project Structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+src/
+├── app/                # Next.js App Router (routes, layouts)
+├── components/
+│   ├── tunnel/         # StepWrapper, StepIndicator, NavigationButtons
+│   ├── steps/          # Step1Offer, Step2Personalization, Step3Review
+│   └── ui/             # Buttons, Inputs, Cards
+├── lib/                # Jotai store, Zod schemas, utilities
+├── hooks/              # Custom hooks
+├── types/              # TypeScript definitions
+└── tests/              # Vitest + RTL setup and test files
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Architecture
 
-## Learn More
+The project follows a **feature-based architecture** with a strict separation between state management (`lib/`) and presentation (`components/`) to maximize maintainability and scalability.
 
-To learn more about Next.js, take a look at the following resources:
+## Roadmap
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+See [ROADMAP.md](./ROADMAP.md) for planned features and development milestones.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Contributing
 
-## Deploy on Vercel
+🚫 Direct contributions (pull requests) are currently disabled because this project serves as a personal portfolio showcase.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+You can still:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+* Open an issue for bug reports or feature suggestions.
+* Reach out directly for feedback, collaboration, or opportunities.
+
+## License
+
+This project is licensed under the MIT License.
+
+You are free to fork, modify, and use the code. Please refrain from submitting pull requests.
+
+See [LICENSE](./LICENSE) for details.
+
+## Author
+
+**Heïdi Al Ihmid Jeremia** – Innovat1k
+
+Open to collaboration, feedback, freelance opportunities, and frontend engineering discussions.
