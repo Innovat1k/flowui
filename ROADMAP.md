@@ -35,8 +35,8 @@
 
 ### Day 4 — Core Components & Step 1
 
-* [ ] Create reusable UI components (Button, Input, ErrorMessage)
-* [ ] Build `Step1Offer` with React Hook Form connected to Jotai
+* [x] Create reusable UI components (Button, Input, ErrorMessage)
+* [x] Build `Step1Offer` with React Hook Form connected to Jotai
 
 🎯 **Deliverable:** First step fully functional with real-time validation.
 
