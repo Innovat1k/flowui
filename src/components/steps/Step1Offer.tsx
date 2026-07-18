@@ -2,27 +2,27 @@
 
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useAtom, useSetAtom } from "jotai";
+import { useAtom } from "jotai";
 import { useEffect } from "react";
-import { formDataAtom, currentStepAtom, canProceedAtom } from "@/lib/store";
+import { formDataAtom } from "@/lib/store";
 import { step1Schema } from "@/lib/schemas";
 import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
 import type { TFormData } from "@/types/tunnel";
 import { ArrowRight } from "lucide-react";
+import { useStepNavigation } from "@/hooks/useStepNavigation";
 
 // Strict type isolation for step 1 validation
 type Step1Data = Pick<TFormData, "email">;
 
 export function Step1Offer() {
   const [formData, setFormData] = useAtom(formDataAtom);
-  const setCurrentStep = useSetAtom(currentStepAtom);
-  const [canProceed] = useAtom(canProceedAtom);
+  const { goNext } = useStepNavigation();
 
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isValid },
     watch,
   } = useForm<Step1Data>({
     resolver: zodResolver(step1Schema),
@@ -38,7 +38,7 @@ export function Step1Offer() {
   }, [watchedEmail, setFormData]);
 
   const onSubmit = (data: Step1Data) => {
-    setCurrentStep(2);
+    goNext(1)
   };
 
   return (
@@ -76,7 +76,7 @@ export function Step1Offer() {
           <div className="flex flex-col sm:flex-row sm:justify-end pt-2">
             <Button
               type="submit"
-              disabled={!canProceed}
+              disabled={!isValid}
               className="w-full sm:w-auto text-sm px-6 py-3 bg-indigo-600 hover:bg-indigo-500 disabled:bg-slate-800/50 disabled:text-slate-500 disabled:border-slate-800/30 text-white font-semibold rounded-xl transition-all duration-200 flex items-center justify-center gap-2 group cursor-pointer disabled:cursor-not-allowed"
             >
               Continue

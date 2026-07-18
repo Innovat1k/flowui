@@ -5,7 +5,7 @@ import { twMerge } from "tailwind-merge";
 import { Loader2 } from "lucide-react";
 
 type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
-  variant?: "primary" | "secondary" | "ghost";
+  variant?: "primary" | "secondary" | "ghost" | "success";
   isLoading?: boolean;
 };
 
@@ -26,6 +26,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         "bg-slate-900 border border-slate-800 hover:bg-slate-800/80 hover:border-slate-700/80 text-slate-200 focus:ring-slate-500/20",
       ghost:
         "bg-transparent text-slate-400 hover:bg-slate-900/60 hover:text-slate-200 focus:ring-slate-800",
+      success:
+        "bg-emerald-600 text-white hover:bg-emerald-700 focus:ring-emerald-500 shadow-sm hover:shadow-md",
     };
 
     return (

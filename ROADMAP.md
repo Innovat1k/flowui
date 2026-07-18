@@ -42,17 +42,17 @@
 
 ### Day 5 — Steps 2 & 3
 
-* [ ] Build `Step2Personalization`
-* [ ] Build `Step3Review`
-* [ ] Connect all screens to the global store
+* [x] Build `Step2Personalization`
+* [x] Build `Step3Review`
+* [x] Connect all screens to the global store
 
 🎯 **Deliverable:** All three steps rendered and synchronized.
 
 ### Day 6 — Navigation Logic & URL Sync
 
-* [ ] Implement `useStepNavigation`
-* [ ] Synchronize step state with URL using App Router
-* [ ] Handle browser back/forward navigation
+* [x] Implement `useStepNavigation`
+* [x] Synchronize step state with URL using App Router
+* [x] Handle browser back/forward navigation
 
 🎯 **Deliverable:** Smooth navigation with URL synchronization and refresh resilience.
 

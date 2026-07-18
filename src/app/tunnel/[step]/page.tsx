@@ -1,51 +1,54 @@
-'use client';
+// "use client";
 
-import { useEffect } from 'react';
-import { useParams, useRouter } from 'next/navigation';
-import { useAtom, useSetAtom } from 'jotai';
-import { currentStepAtom, formDataAtom } from '@/lib/store';
-import { Step1Offer } from '@/components/steps/Step1Offer';
+// import { Step1Offer } from "@/components/steps/Step1Offer";
+// import { Step2Personalization } from "@/components/steps/Step2Personalization";
+// import { useStepNavigation } from "@/hooks/useStepNavigation";
+// import { Step3Review } from "@/components/steps/Step3Review";
 
-export default function TunnelStepPage() {
-  const params = useParams();
-  const router = useRouter();
-  const setCurrentStep = useSetAtom(currentStepAtom);
-  const [currentStep] = useAtom(currentStepAtom);
-  const formData = useAtom(formDataAtom);
+// export default function TunnelStepPage() {
+//   const { currentStep } = useStepNavigation();
 
-  const stepParam = params.step as string;
-  const stepNumber = parseInt(stepParam, 10);
+//   // Conditional rendering based on Jotai state (which is now in sync with the URL)
+//   switch (currentStep) {
+//     case 1:
+//       return <Step1Offer />;
+//     case 2:
+//       return <Step2Personalization />;
+//     case 3:
+//       return <Step3Review />;
+//     default:
+//       return null;
+//   }
+// }
 
-  // URL Synchronization -> Jotai Status
-  useEffect(() => {
-    if (isNaN(stepNumber) || stepNumber < 1 || stepNumber > 3) {
-      router.replace('/tunnel/1');
-      return;
-    }
 
-    if (stepNumber !== currentStep) {
-      setCurrentStep(stepNumber);
-    }
-  }, [stepNumber, currentStep, setCurrentStep, router]);
+"use client";
 
-  // Conditional rendering based on Jotai state (which is now in sync with the URL)
+import { use } from "react";
+import { Step1Offer } from "@/components/steps/Step1Offer";
+import { Step2Personalization } from "@/components/steps/Step2Personalization";
+import { Step3Review } from "@/components/steps/Step3Review";
+
+type TunnelStepPageProps = {
+  params: Promise<{
+    step: string;
+  }>;
+};
+
+export default function TunnelStepPage({ params }: TunnelStepPageProps) {
+  const { step } = use(params);
+  const currentStep = Number(step);
+
   switch (currentStep) {
     case 1:
       return <Step1Offer />;
+
     case 2:
-      return (
-        <div className="text-center text-slate-500 py-10">
-          <p className="text-xl font-semibold">Étape 2 : Personnalisation</p>
-          <p className="mt-2">(En cours de développement - Day 5)</p>
-        </div>
-      );
+      return <Step2Personalization />;
+
     case 3:
-      return (
-        <div className="text-center text-slate-500 py-10">
-          <p className="text-xl font-semibold">Étape 3 : Récapitulatif</p>
-          <p className="mt-2">(En cours de développement - Day 5)</p>
-        </div>
-      );
+      return <Step3Review />;
+
     default:
       return null;
   }

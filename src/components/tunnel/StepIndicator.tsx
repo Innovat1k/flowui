@@ -1,12 +1,14 @@
 "use client";
 
-import { useAtomValue } from "jotai";
-import { currentStepAtom } from "@/lib/store";
 import { Check } from "lucide-react";
 import React from "react";
+import { usePathname } from "next/navigation";
 
 export function StepIndicator() {
-  const currentStep = useAtomValue(currentStepAtom);
+  const pathname = usePathname();
+
+  const match = pathname.match(/\/tunnel\/(\d+)/);
+  const currentStep = match ? Number(match[1]) : 1;
 
   // English labels for showcase standards
   const steps = [
@@ -22,7 +24,7 @@ export function StepIndicator() {
           const isActive = currentStep >= step.id;
           const isCompleted = currentStep > step.id;
           const isCurrent = currentStep === step.id;
-          
+
           // Checks if a connecting line should follow this step
           const hasNextLine = index < steps.length - 1;
           const isLineActive = currentStep > step.id;
@@ -53,7 +55,9 @@ export function StepIndicator() {
                     {isCompleted ? (
                       <Check className="w-4 h-4 stroke-3 animate-in zoom-in-75 duration-200" />
                     ) : (
-                      <span className="animate-in fade-in duration-300">{step.id}</span>
+                      <span className="animate-in fade-in duration-300">
+                        {step.id}
+                      </span>
                     )}
                   </div>
                 </div>
@@ -82,7 +86,7 @@ export function StepIndicator() {
           );
         })}
       </div>
-      
+
       {/* Spacer to give room for the absolute labels */}
       <div className="h-5" />
     </div>
