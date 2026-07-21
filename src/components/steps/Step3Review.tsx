@@ -130,7 +130,7 @@ export function Step3Review() {
           </div>
           <button
             onClick={() => goToStep(2)}
-            className="text-xs sm:text-sm text-indigo-400 hover:text-indigo-300 font-semibold transition-colors cursor-pointer select-none whitespace-nowrap"
+            className="text-xs sm:text-sm text-indigo-400 hover:text-indigo-300 font-semibold transition-colors cursor-pointer select-none whitespace-nowrap min-h-11 flex items-center"
             aria-label="Modify feature choices"
           >
             Edit

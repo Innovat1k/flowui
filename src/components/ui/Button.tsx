@@ -23,7 +23,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 
     // Base interface setup across all button layout structures
     const baseStyles =
-      "inline-flex items-center justify-center px-5 py-2.5 rounded-xl font-semibold text-sm tracking-wide transition-colors duration-200 focus:outline-none focus:ring-2 disabled:opacity-50 disabled:cursor-not-allowed select-none";
+      "inline-flex items-center justify-center px-5 py-2.5 min-h-11 rounded-xl font-semibold text-sm tracking-wide transition-colors duration-200 focus:outline-none focus:ring-2 disabled:opacity-50 disabled:cursor-not-allowed select-none";
 
     // Theme alignment dedicated to the "Neural-Dark" design system
     const variants = {

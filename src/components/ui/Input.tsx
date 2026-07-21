@@ -52,7 +52,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             ref={ref}
             id={inputId}
             className={twMerge(
-              "w-full px-3.5 py-2.5 rounded-xl border text-sm text-slate-200 placeholder-slate-600 bg-slate-950/50 backdrop-blur-xs font-medium",
+              "w-full px-3.5 py-2.5 min-h-11 rounded-xl border text-sm text-slate-200 placeholder-slate-600 bg-slate-950/50 backdrop-blur-xs font-medium",
               "focus:outline-none focus:ring-2 transition-all duration-200 ease-in-out outline-none",
               "hover:border-slate-700/80",
               error
