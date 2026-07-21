@@ -32,6 +32,9 @@ export function StepIndicator() {
           const hasNextLine = index < steps.length - 1;
           const isLineActive = currentStep > step.id;
 
+          const isLastStep = step.id === steps.length;
+          const showCheckmark = isCompleted || (isCurrent && isLastStep);
+
           return (
             <React.Fragment key={step.id}>
               {/* Step Circle Node */}
@@ -65,13 +68,13 @@ export function StepIndicator() {
                   )}
 
                   <motion.div
-                    key={isCompleted ? "check" : "number"}
+                    key={showCheckmark ? "check" : "number"}
                     className="relative w-full h-full flex items-center justify-center overflow-hidden"
                     initial={{ scale: 0.7, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
                     transition={transition}
                   >
-                    {isCompleted ? (
+                    {showCheckmark ? (
                       <Check className="w-4 h-4 stroke-3" />
                     ) : (
                       <span>{step.id}</span>
