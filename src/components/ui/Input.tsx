@@ -1,8 +1,11 @@
-'use client';
+"use client";
 
-import React, { forwardRef } from 'react';
-import { twMerge } from 'tailwind-merge';
-import { AlertCircle } from 'lucide-react';
+import React, { forwardRef, useState, useEffect } from "react";
+import { motion, useAnimationControls } from "framer-motion";
+import { twMerge } from "tailwind-merge";
+import { AlertCircle } from "lucide-react";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { easings } from "@/lib/animations";
 
 type InputProps = React.InputHTMLAttributes<HTMLInputElement> & {
   label: string;
@@ -10,48 +13,89 @@ type InputProps = React.InputHTMLAttributes<HTMLInputElement> & {
 };
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(
-  ({ label, error, className, id, ...props }, ref) => {
-    // Generates a stable ID to link label, input and error message layout structures
-    const inputId = id || `input-${label.toLowerCase().replace(/\s+/g, '-')}`;
+  ({ label, error, className, id, onFocus, onBlur, ...props }, ref) => {
+    const prefersReducedMotion = useReducedMotion();
+    const [isFocused, setIsFocused] = useState(false);
+    const controls = useAnimationControls();
+
+    // Generates a stable and unique ID
+    const inputId = id || `input-${label.toLowerCase().replace(/\s+/g, "-")}`;
+
+    // We trigger the shake only when the error message changes/appears
+    useEffect(() => {
+      if (error && !prefersReducedMotion) {
+        controls.start({
+          x: [-4, 4, -4, 4, -2, 2, 0],
+          transition: { duration: 0.4, ease: "easeInOut" },
+        });
+      }
+    }, [error, controls, prefersReducedMotion]);
 
     return (
       <div className="flex flex-col gap-1.5 w-full text-left">
-        
-        {/* Label layout with polished subtle typography */}
-        <label htmlFor={inputId} className="text-xs sm:text-sm font-semibold tracking-wide text-slate-400 select-none">
+        <label
+          htmlFor={inputId}
+          className={twMerge(
+            "text-xs sm:text-sm font-semibold tracking-wide select-none transition-colors duration-200",
+            error
+              ? "text-rose-400/80"
+              : isFocused
+                ? "text-indigo-400"
+                : "text-slate-400",
+          )}
+        >
           {label}
         </label>
-        
-        <input
-          ref={ref}
-          id={inputId}
-          className={twMerge(
-            'w-full px-3.5 py-2.5 rounded-xl border text-sm text-slate-200 placeholder-slate-600 bg-slate-950/50 backdrop-blur-xs font-medium',
-            'focus:outline-none focus:ring-2 transition-all duration-200 ease-in-out outline-none',
-            error 
-              ? 'border-rose-500/50 bg-rose-500/2 focus:ring-rose-500/10 focus:border-rose-500' 
-              : 'border-slate-800 focus:ring-indigo-500/20 focus:border-indigo-500/80 hover:border-slate-700/80',
-            className
-          )}
-          aria-invalid={!!error}
-          aria-describedby={error ? `${inputId}-error` : undefined}
-          {...props}
-        />
-        
-        {/* Real-time error rendering backed by Lucide validation layout */}
+
+        <motion.div className="w-full" animate={controls} initial={{ x: 0 }}>
+          <input
+            ref={ref}
+            id={inputId}
+            className={twMerge(
+              "w-full px-3.5 py-2.5 rounded-xl border text-sm text-slate-200 placeholder-slate-600 bg-slate-950/50 backdrop-blur-xs font-medium",
+              "focus:outline-none focus:ring-2 transition-all duration-200 ease-in-out outline-none",
+              "hover:border-slate-700/80",
+              error
+                ? "border-rose-500/40 bg-rose-500/2 focus:ring-rose-500/10 focus:border-rose-500 shadow-sm shadow-rose-500/5"
+                : "border-slate-800 focus:ring-indigo-500/10 focus:border-indigo-500/70 focus:bg-slate-950/80",
+              className,
+            )}
+            aria-invalid={!!error}
+            aria-describedby={error ? `${inputId}-error` : undefined}
+            onFocus={(e) => {
+              setIsFocused(true);
+              onFocus?.(e);
+            }}
+            onBlur={(e) => {
+              setIsFocused(false);
+              onBlur?.(e);
+            }}
+            {...props}
+          />
+        </motion.div>
+
         {error && (
-          <p 
-            id={`${inputId}-error`} 
-            className="text-xs sm:text-sm text-rose-400 font-medium flex items-center gap-1.5 mt-0.5 animate-in fade-in slide-in-from-top-1 duration-200" 
+          <motion.p
+            id={`${inputId}-error`}
+            initial={{ opacity: 0, y: -4 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: prefersReducedMotion ? 0 : 0.2,
+              ease: easings.easeOut,
+            }}
+            className="text-xs sm:text-sm text-rose-400 font-medium flex items-center gap-1.5 mt-0.5"
             role="alert"
           >
-            <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />
+            <AlertCircle
+              className="w-4 h-4 shrink-0 text-rose-400"
+              strokeWidth={2.5}
+            />
             {error}
-          </p>
+          </motion.p>
         )}
       </div>
     );
-  }
+  },
 );
 
-Input.displayName = 'Input';
+Input.displayName = "Input";

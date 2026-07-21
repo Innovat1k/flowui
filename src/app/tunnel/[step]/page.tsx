@@ -1,55 +1,56 @@
-// "use client";
+'use client';
 
-// import { Step1Offer } from "@/components/steps/Step1Offer";
-// import { Step2Personalization } from "@/components/steps/Step2Personalization";
-// import { useStepNavigation } from "@/hooks/useStepNavigation";
-// import { Step3Review } from "@/components/steps/Step3Review";
+import { use, useEffect, useMemo, useRef } from 'react';
 
-// export default function TunnelStepPage() {
-//   const { currentStep } = useStepNavigation();
+import { StepWrapper } from '@/components/tunnel/StepWrapper';
+import { Step1Offer } from '@/components/steps/Step1Offer';
+import { Step2Personalization } from '@/components/steps/Step2Personalization';
+import { Step3Review } from '@/components/steps/Step3Review';
 
-//   // Conditional rendering based on Jotai state (which is now in sync with the URL)
-//   switch (currentStep) {
-//     case 1:
-//       return <Step1Offer />;
-//     case 2:
-//       return <Step2Personalization />;
-//     case 3:
-//       return <Step3Review />;
-//     default:
-//       return null;
-//   }
-// }
-
-
-"use client";
-
-import { use } from "react";
-import { Step1Offer } from "@/components/steps/Step1Offer";
-import { Step2Personalization } from "@/components/steps/Step2Personalization";
-import { Step3Review } from "@/components/steps/Step3Review";
-
-type TunnelStepPageProps = {
+interface PageProps {
   params: Promise<{
     step: string;
   }>;
-};
+}
 
-export default function TunnelStepPage({ params }: TunnelStepPageProps) {
+export default function TunnelStepPage({ params }: PageProps) {
   const { step } = use(params);
+
   const currentStep = Number(step);
 
-  switch (currentStep) {
-    case 1:
-      return <Step1Offer />;
+  const previousStep = useRef(currentStep);
 
-    case 2:
-      return <Step2Personalization />;
+  let direction: -1 | 0 | 1 = 0;
 
-    case 3:
-      return <Step3Review />;
-
-    default:
-      return null;
+  if (currentStep > previousStep.current) {
+    direction = 1;
+  } else if (currentStep < previousStep.current) {
+    direction = -1;
   }
+
+  useEffect(() => {
+    previousStep.current = currentStep;
+  }, [currentStep]);
+
+  const stepComponent = useMemo(() => {
+    switch (currentStep) {
+      case 1:
+        return <Step1Offer />;
+      case 2:
+        return <Step2Personalization />;
+      case 3:
+        return <Step3Review />;
+      default:
+        return <Step1Offer />;
+    }
+  }, [currentStep]);
+
+  return (
+    <StepWrapper
+      stepKey={currentStep}
+      direction={direction}
+    >
+      {stepComponent}
+    </StepWrapper>
+  );
 }
