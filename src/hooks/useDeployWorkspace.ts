@@ -17,6 +17,7 @@ type SubmitStatus = "idle" | "submitting" | "success" | "error";
 export function useDeployWorkspace() {
   const [status, setStatus] = useState<SubmitStatus>("idle");
   const [errorMessage, setErrorMessage] = useState("");
+  const [userEmail, setUserEmail] = useState<string>("");
 
   const setFormData = useSetAtom(formDataAtom);
 
@@ -27,6 +28,8 @@ export function useDeployWorkspace() {
 
       try {
         await deployWorkspace(data);
+
+        setUserEmail(data.email);
 
         setStatus("success");
 
@@ -48,5 +51,6 @@ export function useDeployWorkspace() {
     status,
     errorMessage,
     deploy,
+    userEmail,
   };
 }

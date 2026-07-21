@@ -27,7 +27,7 @@ export function Step3Review() {
   const formData = useAtomValue(formDataAtom);
   const { goPrevious, goToStep } = useStepNavigation();
 
-  const { status, errorMessage, deploy } = useDeployWorkspace();
+  const { status, errorMessage, deploy, userEmail } = useDeployWorkspace();
 
   const handleGoHome = () => {
     router.push("/");
@@ -48,7 +48,7 @@ export function Step3Review() {
             Your workspace has been successfully initialized. We&apos;ve sent a
             confirmation email to{" "}
             <strong className="text-slate-200 font-semibold">
-              {formData.email}
+              {userEmail || formData.email || "your inbox"}
             </strong>
             .
           </p>
