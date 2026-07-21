@@ -45,7 +45,7 @@ export function Step3Review() {
             Setup Complete!
           </h2>
           <p className="text-sm text-slate-400 leading-relaxed">
-            Your workspace has been successfully initialized. We've sent a
+            Your workspace has been successfully initialized. We&apos;ve sent a
             confirmation email to{" "}
             <strong className="text-slate-200 font-semibold">
               {formData.email}

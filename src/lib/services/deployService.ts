@@ -1,7 +1,8 @@
 import type { TFormData } from "@/types/tunnel";
 
 // Simulates async workspace deployment with 90% success rate
-export async function deployWorkspace(data: TFormData): Promise<void> {
+// eslint-disable-next-line
+export async function deployWorkspace(_data: TFormData): Promise<void> {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
       if (Math.random() > 0.1) {

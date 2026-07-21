@@ -62,9 +62,9 @@
 
 ### Day 7 — Framer Motion Choreography
 
-* [ ] Implement `AnimatePresence` for page transitions
-* [ ] Animate the progress indicator
-* [ ] Add micro-interactions to buttons and form fields
+* [x] Implement `AnimatePresence` for page transitions
+* [x] Animate the progress indicator
+* [x] Add micro-interactions to buttons and form fields
 
 🎯 **Deliverable:** Smooth 60 FPS user experience.
 

@@ -7,10 +7,9 @@ import { durations, easings, stepVariants } from '@/lib/animations';
 interface StepWrapperProps {
   children: React.ReactNode;
   stepKey: string | number;
-  direction: number;
 }
 
-export function StepWrapper({ children, stepKey, direction }: StepWrapperProps) {
+export function StepWrapper({ children, stepKey }: StepWrapperProps) {
   const prefersReducedMotion = useReducedMotion();
 
   const variants = prefersReducedMotion
@@ -36,10 +35,9 @@ export function StepWrapper({ children, stepKey, direction }: StepWrapperProps) 
       };
 
   return (
-    <AnimatePresence mode="wait" custom={direction}>
+    <AnimatePresence mode="wait">
       <motion.div
         key={stepKey}
-        custom={direction}
         variants={variants}
         initial="enter"
         animate="center"

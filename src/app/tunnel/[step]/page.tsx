@@ -1,6 +1,6 @@
 'use client';
 
-import { use, useEffect, useMemo, useRef } from 'react';
+import { use, useMemo } from 'react';
 
 import { StepWrapper } from '@/components/tunnel/StepWrapper';
 import { Step1Offer } from '@/components/steps/Step1Offer';
@@ -18,20 +18,6 @@ export default function TunnelStepPage({ params }: PageProps) {
 
   const currentStep = Number(step);
 
-  const previousStep = useRef(currentStep);
-
-  let direction: -1 | 0 | 1 = 0;
-
-  if (currentStep > previousStep.current) {
-    direction = 1;
-  } else if (currentStep < previousStep.current) {
-    direction = -1;
-  }
-
-  useEffect(() => {
-    previousStep.current = currentStep;
-  }, [currentStep]);
-
   const stepComponent = useMemo(() => {
     switch (currentStep) {
       case 1:
@@ -48,7 +34,6 @@ export default function TunnelStepPage({ params }: PageProps) {
   return (
     <StepWrapper
       stepKey={currentStep}
-      direction={direction}
     >
       {stepComponent}
     </StepWrapper>

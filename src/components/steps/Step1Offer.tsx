@@ -3,7 +3,6 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useAtom } from "jotai";
-import { useEffect } from "react";
 import { formDataAtom } from "@/lib/store";
 import { step1Schema } from "@/lib/schemas";
 import { Input } from "@/components/ui/Input";
@@ -23,22 +22,15 @@ export function Step1Offer() {
     register,
     handleSubmit,
     formState: { errors, isValid },
-    watch,
   } = useForm<Step1Data>({
     resolver: zodResolver(step1Schema),
     defaultValues: { email: formData.email },
     mode: "onChange",
   });
 
-  // Bidirectional synchronization:
-  // Updates Jotai on every keystroke so `canProceedAtom` is re-evaluated immediately
-  const watchedEmail = watch("email");
-  useEffect(() => {
-    setFormData((prev) => ({ ...prev, email: watchedEmail || "" }));
-  }, [watchedEmail, setFormData]);
-
   const onSubmit = (data: Step1Data) => {
-    goNext(1)
+    setFormData((prev) => ({ ...prev, email: data.email }));
+    goNext(1);
   };
 
   return (
