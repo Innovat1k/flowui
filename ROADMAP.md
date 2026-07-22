@@ -70,8 +70,8 @@
 
 ### Day 8 — Accessibility & Responsive Design
 
-* [ ] Implement focus management and focus trap behavior
-* [ ] Add ARIA attributes (`aria-live`, `aria-current`)
+* [x] Implement focus management (auto-focus on step headings, logical tab order) (Note: Focus trap not applicable as no modals are used)
+* [x] Add ARIA attributes (`aria-live`, `aria-current`)
 * [x] Verify mobile responsiveness and touch targets
 
 🎯 **Deliverable:** WCAG AA compliant experience across devices.

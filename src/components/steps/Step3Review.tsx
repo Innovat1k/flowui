@@ -41,7 +41,11 @@ export function Step3Review() {
           <Check className="w-6 h-6 text-emerald-400 stroke-3" />
         </div>
         <div className="space-y-2">
-          <h2 className="text-2xl font-bold tracking-tight bg-clip-text text-transparent bg-linear-to-b from-white to-slate-200">
+          <h2
+            tabIndex={-1}
+            autoFocus
+            className="text-2xl font-bold tracking-tight bg-clip-text text-transparent bg-linear-to-b from-white to-slate-200 focus:outline-none."
+          >
             Setup Complete!
           </h2>
           <p className="text-sm text-slate-400 leading-relaxed">
@@ -68,7 +72,11 @@ export function Step3Review() {
   return (
     <div className="w-full max-w-2xl mx-auto space-y-6 sm:space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
       <div className="text-center space-y-2">
-        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white bg-clip-text bg-linear-to-b from-white to-slate-300">
+        <h2
+          tabIndex={-1}
+          autoFocus
+          className="text-2xl sm:text-3xl font-bold tracking-tight text-white bg-clip-text bg-linear-to-b from-white to-slate-300"
+        >
           Review your order
         </h2>
         <p className="text-sm sm:text-base text-slate-400">
