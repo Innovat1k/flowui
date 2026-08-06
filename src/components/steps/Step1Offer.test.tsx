@@ -11,6 +11,12 @@ vi.mock("@/hooks/useStepNavigation", () => ({
   }),
 }));
 
+vi.mock("@/hooks/useReducedMotion", () => ({
+  useReducedMotion: () => ({
+    getSnapshot: vi.fn(),
+  }),
+}));
+
 describe("Step1Offer Component", () => {
   beforeEach(() => {
     vi.clearAllMocks();
