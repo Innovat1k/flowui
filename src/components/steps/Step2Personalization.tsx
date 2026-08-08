@@ -178,9 +178,11 @@ export function Step2Personalization() {
                             : "border-slate-800 bg-slate-900/20 hover:border-slate-700/60 hover:bg-slate-900/40"
                         }
                       `}
+                      htmlFor={`feature-${feature.id}`}
                     >
                       <div className="relative flex items-center justify-center">
                         <input
+                          id={`feature-${feature.id}`}
                           type="checkbox"
                           checked={isChecked}
                           onChange={(e) => {

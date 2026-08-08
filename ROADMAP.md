@@ -82,9 +82,9 @@
 
 ### Day 9 — Integration Testing & Optimization
 
-* [ ] Write integration tests for onboarding steps
-* [ ] Perform Lighthouse audit and optimization
-* [ ] Review JavaScript bundle size
+* [x] Write integration tests for onboarding steps
+* [x] Perform Lighthouse audit and optimization
+* [x] Review JavaScript bundle size
 
 🎯 **Deliverable:** Stable, optimized, and tested application.
 
@@ -93,7 +93,6 @@
 * [ ] Finalize documentation
 * [ ] Add screenshots and demo GIFs
 * [ ] Deploy to Vercel
-* [ ] Perform final linting and code review
 
 🎯 **Deliverable:** Production-ready portfolio project.
 
