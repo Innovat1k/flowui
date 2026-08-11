@@ -37,16 +37,16 @@ export function Step1Offer() {
     <div className="w-full max-w-md mx-auto space-y-6 sm:space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500 px-4 sm:px-0">
       {/* Header section */}
       <div className="text-center space-y-2">
-        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white bg-clip-text bg-linear-to-b from-white to-slate-300">
+        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white dark:bg-clip-text dark:bg-linear-to-b dark:from-white dark:to-slate-300">
           Begin your journey
         </h2>
-        <p className="text-sm sm:text-base text-slate-400">
+        <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400">
           Enter your professional email to configure your space.
         </p>
       </div>
 
       {/* Form Card wrapper */}
-      <div className="p-6 sm:p-8 rounded-2xl bg-slate-900/40 border border-slate-800/80 backdrop-blur-xs shadow-xl shadow-black/20">
+      <div className="p-6 sm:p-8 rounded-2xl bg-white/80 dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800/80 backdrop-blur-xs shadow-xl shadow-slate-200/50 dark:shadow-black/20">
         <form
           onSubmit={handleSubmit(onSubmit)}
           className="space-y-5 sm:space-y-6"
@@ -59,7 +59,7 @@ export function Step1Offer() {
               placeholder="you@company.com"
               error={errors.email?.message}
               autoFocus
-              className="bg-slate-950/60 border-slate-800 focus:border-indigo-500/80 focus:ring-indigo-500/20 text-slate-200 placeholder:text-slate-600 rounded-xl"
+              className="bg-slate-50 dark:bg-slate-950/60 border-slate-300 dark:border-slate-800 focus:border-indigo-600 dark:focus:border-indigo-500/80 focus:ring-indigo-500/20 text-slate-900 dark:text-slate-200 placeholder:text-slate-400 dark:placeholder:text-slate-600 rounded-xl"
               {...register("email")}
             />
           </div>
@@ -69,7 +69,7 @@ export function Step1Offer() {
             <Button
               type="submit"
               disabled={!isValid}
-              className="w-full sm:w-auto text-sm px-6 py-3 bg-indigo-600 hover:bg-indigo-500 disabled:bg-slate-800/50 disabled:text-slate-500 disabled:border-slate-800/30 text-white font-semibold rounded-xl transition-all duration-200 flex items-center justify-center gap-2 group cursor-pointer disabled:cursor-not-allowed"
+              className="w-full sm:w-auto text-sm px-6 py-3 bg-indigo-600 hover:bg-indigo-500 disabled:bg-slate-100 dark:disabled:bg-slate-800/50 disabled:text-slate-400 dark:disabled:text-slate-500 disabled:border-slate-200 dark:disabled:border-slate-800/30 text-white font-semibold rounded-xl transition-all duration-200 flex items-center justify-center gap-2 group cursor-pointer disabled:cursor-not-allowed"
             >
               Continue
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 duration-200" />

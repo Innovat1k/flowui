@@ -1,8 +1,28 @@
 # 💼 FlowUI – Premium Conversion Funnel
 
+![CI Pipeline](https://github.com/Innovat1k/flowui/actions/workflows/ci.yml/badge.svg)
+
 A 3-step onboarding funnel designed to be ultra-smooth, accessible, and optimized for perceived performance.
 
-⚡ **Live Demo:** 🚧 Coming soon *(Vercel link to be added)*
+⚡ **Live Demo:** [https://flowui-kappa.vercel.app/]
+
+## 🎬 Preview
+
+### Desktop Experience
+
+| Landing Page | Step 2 — Offer Selection | Success Screen |
+|:---:|:---:|:---:|
+| ![Landing](/public/screenshots/desktop-home.png) | ![Step 2](/public/screenshots/desktop-step2-offer.png) | ![Success](/public/screenshots/desktop-success.png) |
+
+### Mobile Experience
+
+![Mobile Review](/public/screenshots/mobile-review.png)
+
+---
+
+### Interactive Demo
+
+![FlowUI Demo](/public/screenshots/demo.gif)
 
 ## 🧭 Table of Contents
 
@@ -66,6 +86,7 @@ This project focuses on:
 | State Management   | Jotai (`atomWithStorage`)                   |
 | Forms & Validation | React Hook Form, Zod, @hookform/resolvers   |
 | Animations         | Framer Motion                               |
+| CI/CD              | **GitHub Actions**                          |
 | Deployment         | Vercel                                      |
 
 ## Installation & Usage

@@ -90,9 +90,9 @@
 
 ### Day 10 — Documentation & Deployment
 
-* [ ] Finalize documentation
-* [ ] Add screenshots and demo GIFs
-* [ ] Deploy to Vercel
+* [x] Finalize documentation
+* [x] Add screenshots and demo GIFs
+* [x] Deploy to Vercel
 
 🎯 **Deliverable:** Production-ready portfolio project.
 
@@ -104,10 +104,10 @@ FlowUI is currently maintained as a **Portfolio MVP**.
 
 ### Feature Extensions
 
-* [ ] Command Palette (`Cmd + K`)
-* [ ] Stripe Elements checkout simulation
-* [ ] Dark Mode support with Tailwind CSS
-* [ ] Internationalization (i18n) using `next-intl`
+*  Command Palette (`Cmd + K`)
+*  Stripe Elements checkout simulation
+*  Dark Mode support with Tailwind CSS
+*  Internationalization (i18n) using `next-intl`
 
 ---
 
