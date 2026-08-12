@@ -82,18 +82,17 @@
 
 ### Day 9 — Integration Testing & Optimization
 
-* [ ] Write integration tests for onboarding steps
-* [ ] Perform Lighthouse audit and optimization
-* [ ] Review JavaScript bundle size
+* [x] Write integration tests for onboarding steps
+* [x] Perform Lighthouse audit and optimization
+* [x] Review JavaScript bundle size
 
 🎯 **Deliverable:** Stable, optimized, and tested application.
 
 ### Day 10 — Documentation & Deployment
 
-* [ ] Finalize documentation
-* [ ] Add screenshots and demo GIFs
-* [ ] Deploy to Vercel
-* [ ] Perform final linting and code review
+* [x] Finalize documentation
+* [x] Add screenshots and demo GIFs
+* [x] Deploy to Vercel
 
 🎯 **Deliverable:** Production-ready portfolio project.
 
@@ -105,10 +104,10 @@ FlowUI is currently maintained as a **Portfolio MVP**.
 
 ### Feature Extensions
 
-* [ ] Command Palette (`Cmd + K`)
-* [ ] Stripe Elements checkout simulation
-* [ ] Dark Mode support with Tailwind CSS
-* [ ] Internationalization (i18n) using `next-intl`
+*  Command Palette (`Cmd + K`)
+*  Stripe Elements checkout simulation
+*  Dark Mode support with Tailwind CSS
+*  Internationalization (i18n) using `next-intl`
 
 ---
 

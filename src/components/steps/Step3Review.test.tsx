@@ -15,6 +15,12 @@ vi.mock("next/navigation", () => ({
   }),
 }));
 
+vi.mock("@/hooks/useReducedMotion", () => ({
+  useReducedMotion: () => ({
+    getSnapshot: vi.fn(),
+  }),
+}));
+
 const mockGoPrevious = vi.fn();
 const mockGoToStep = vi.fn();
 

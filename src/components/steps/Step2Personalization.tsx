@@ -73,11 +73,11 @@ export function Step2Personalization() {
         <h2
           tabIndex={-1}
           autoFocus
-          className="text-2xl sm:text-3xl font-bold tracking-tight text-white bg-clip-text bg-linear-to-b from-white to-slate-300"
+          className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white dark:bg-clip-text dark:bg-linear-to-b dark:from-white dark:to-slate-300"
         >
           Personalize your offer
         </h2>
-        <p className="text-sm sm:text-base text-slate-400">
+        <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400">
           Choose the ideal plan and advanced features tailored to your workflow.
         </p>
       </div>
@@ -89,7 +89,7 @@ export function Step2Personalization() {
       >
         {/* Plan Selection Grid Structure (Custom Radio Group) */}
         <fieldset className="border-none p-0 m-0 space-y-3">
-          <legend className="text-xs sm:text-sm font-semibold tracking-wide text-slate-400">
+          <legend className="text-xs sm:text-sm font-semibold tracking-wide text-slate-600 dark:text-slate-400">
             Select your plan <span className="text-rose-500">*</span>
           </legend>
 
@@ -112,30 +112,34 @@ export function Step2Personalization() {
                       aria-checked={isSelected}
                       onClick={() => field.onChange(plan.id)}
                       className={`relative p-4 rounded-xl border-2 text-left transition-all duration-200 cursor-pointer outline-none select-none flex flex-col justify-between h-32
-                        ${
-                          isSelected
-                            ? "border-indigo-500 bg-indigo-950/30 shadow-lg shadow-indigo-500/5 text-white"
-                            : "border-slate-800 bg-slate-900/20 hover:border-slate-700/60 hover:bg-slate-900/40 text-slate-300"
-                        }
-                      `}
+                    ${
+                      isSelected
+                        ? "border-indigo-600 bg-indigo-50/60 shadow-sm text-slate-900 dark:border-indigo-500 dark:bg-indigo-950/30 dark:shadow-lg dark:shadow-indigo-500/5 dark:text-white"
+                        : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50 text-slate-700 dark:border-slate-800 dark:bg-slate-900/20 dark:hover:border-slate-700/60 dark:hover:bg-slate-900/40 dark:text-slate-300"
+                    }
+                  `}
                     >
                       <div className="flex items-start justify-between w-full gap-2">
                         <span className="font-bold text-sm sm:text-base tracking-wide">
                           {plan.name}
                         </span>
                         <span
-                          className={`text-base sm:text-lg font-extrabold tracking-tight ${isSelected ? "text-indigo-400" : "text-slate-200"}`}
+                          className={`text-base sm:text-lg font-extrabold tracking-tight ${
+                            isSelected
+                              ? "text-indigo-600 dark:text-indigo-400"
+                              : "text-slate-900 dark:text-slate-200"
+                          }`}
                         >
                           {plan.price}
                         </span>
                       </div>
 
-                      <p className="text-xs text-slate-500 leading-relaxed pr-4">
+                      <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed pr-4">
                         {plan.description}
                       </p>
 
                       {isSelected && (
-                        <div className="absolute bottom-3 right-3 w-4 h-4 bg-indigo-500 rounded-full flex items-center justify-center shadow-md shadow-indigo-500/20 animate-in zoom-in-50 duration-200">
+                        <div className="absolute bottom-3 right-3 w-4 h-4 bg-indigo-600 dark:bg-indigo-500 rounded-full flex items-center justify-center shadow-md shadow-indigo-600/20 dark:shadow-indigo-500/20 animate-in zoom-in-50 duration-200">
                           <Check className="w-2.5 h-2.5 text-white stroke-3" />
                         </div>
                       )}
@@ -147,7 +151,7 @@ export function Step2Personalization() {
           />
           {errors.plan && (
             <p
-              className="text-xs sm:text-sm text-rose-400 font-medium mt-1.5"
+              className="text-xs sm:text-sm text-rose-500 dark:text-rose-400 font-medium mt-1.5"
               role="alert"
             >
               {errors.plan.message}
@@ -157,7 +161,7 @@ export function Step2Personalization() {
 
         {/* Features List Structure (Custom Checkboxes) */}
         <fieldset className="border-none p-0 m-0 space-y-3">
-          <legend className="text-xs sm:text-sm font-semibold tracking-wide text-slate-400">
+          <legend className="text-xs sm:text-sm font-semibold tracking-wide text-slate-600 dark:text-slate-400">
             Desired features <span className="text-rose-500">*</span>
           </legend>
 
@@ -172,15 +176,17 @@ export function Step2Personalization() {
                     <label
                       key={feature.id}
                       className={`flex items-center gap-3 p-3.5 rounded-xl border-2 cursor-pointer transition-all duration-200 select-none
-                        ${
-                          isChecked
-                            ? "border-indigo-500 bg-indigo-950/30 shadow-md shadow-indigo-500/5"
-                            : "border-slate-800 bg-slate-900/20 hover:border-slate-700/60 hover:bg-slate-900/40"
-                        }
-                      `}
+                    ${
+                      isChecked
+                        ? "border-indigo-600 bg-indigo-50/60 shadow-sm dark:border-indigo-500 dark:bg-indigo-950/30 dark:shadow-md dark:shadow-indigo-500/5"
+                        : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900/20 dark:hover:border-slate-700/60 dark:hover:bg-slate-900/40"
+                    }
+                  `}
+                      htmlFor={`feature-${feature.id}`}
                     >
                       <div className="relative flex items-center justify-center">
                         <input
+                          id={`feature-${feature.id}`}
                           type="checkbox"
                           checked={isChecked}
                           onChange={(e) => {
@@ -189,13 +195,16 @@ export function Step2Personalization() {
                               : field.value.filter((id) => id !== feature.id);
                             field.onChange(newValue);
                           }}
-                          className="sr-only" // Hidden native utility layout for clean customization
+                          className="sr-only"
                         />
-                        {/* Custom styled checkbox node alignment */}
                         <div
                           className={`w-4 h-4 rounded-sm border flex items-center justify-center transition-all duration-150
-                          ${isChecked ? "bg-indigo-500 border-indigo-400 text-white" : "border-slate-700 bg-slate-950"}
-                        `}
+                      ${
+                        isChecked
+                          ? "bg-indigo-600 border-indigo-600 text-white dark:bg-indigo-500 dark:border-indigo-400"
+                          : "border-slate-300 bg-white dark:border-slate-700 dark:bg-slate-950"
+                      }
+                    `}
                         >
                           {isChecked && (
                             <Check className="w-3 h-3 stroke-[3.5]" />
@@ -203,7 +212,11 @@ export function Step2Personalization() {
                         </div>
                       </div>
                       <span
-                        className={`text-xs sm:text-sm font-medium transition-colors ${isChecked ? "text-slate-200" : "text-slate-400"}`}
+                        className={`text-xs sm:text-sm font-medium transition-colors ${
+                          isChecked
+                            ? "text-slate-900 dark:text-slate-200"
+                            : "text-slate-600 dark:text-slate-400"
+                        }`}
                       >
                         {feature.label}
                       </span>
@@ -215,7 +228,7 @@ export function Step2Personalization() {
           />
           {errors.features && (
             <p
-              className="text-xs sm:text-sm text-rose-400 font-medium mt-1.5"
+              className="text-xs sm:text-sm text-rose-500 dark:text-rose-400 font-medium mt-1.5"
               role="alert"
             >
               {errors.features.message}
@@ -231,12 +244,12 @@ export function Step2Personalization() {
         />
 
         {/* Action Controls Navigation Layout */}
-        <div className="flex flex-col-reverse sm:flex-row sm:justify-between gap-3 pt-4 border-t border-slate-800/60">
+        <div className="flex flex-col-reverse sm:flex-row sm:justify-between gap-3 pt-4 border-t border-slate-200 dark:border-slate-800/60">
           <Button
             type="button"
             variant="ghost"
             onClick={() => goPrevious(2)}
-            className="w-full sm:w-auto text-slate-400 hover:text-white cursor-pointer"
+            className="w-full sm:w-auto text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4 mr-2" />
             Previous

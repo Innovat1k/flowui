@@ -14,6 +14,12 @@ vi.mock("@/hooks/useStepNavigation", () => ({
   }),
 }));
 
+vi.mock("@/hooks/useReducedMotion", () => ({
+  useReducedMotion: () => ({
+    getSnapshot: vi.fn(),
+  }),
+}));
+
 function FormDataChecker() {
   const formData = useAtomValue(formDataAtom);
   return <div data-testid="form-data">{JSON.stringify(formData)}</div>;
